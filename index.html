@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#00f5ff;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00f5ff;
+}
+
+/* HAMBURGER */
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.menu-toggle span{
+    width:25px;
+    height:3px;
+    background:white;
+    margin:4px 0;
+    transition:0.4s;
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero img{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    border:4px solid #00f5ff;
+    object-fit:cover;
+    margin-bottom:20px;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.typing{
+    color:#00f5ff;
+    font-weight:600;
+    font-size:20px;
+    margin-top:10px;
+}
+
+.btn{
+    margin-top:25px;
+    padding:12px 30px;
+    background:#00f5ff;
+    color:black;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+/* SECTION */
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:50px;
+    color:#00f5ff;
+}
+
+/* CARDS */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+    opacity:0;
+    transform:translateY(40px);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.03);
+    background:rgba(255,255,255,0.2);
+}
+
+/* CONTACT */
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:black;
+}
+/* FLOATING BUTTONS */
+.whatsapp-float,
+.instagram-float{
+    position:fixed;
+    right:20px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    color:white;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+    transition:0.3s;
+    z-index:1000;
+}
+
+.whatsapp-float{
+    bottom:90px;
+    background:#25D366;
+}
+
+.instagram-float{
+    bottom:20px;
+    background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+}
+
+.whatsapp-float:hover,
+.instagram-float:hover{
+    transform:scale(1.15);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    nav{
+        position:absolute;
+        top:70px;
+        right:-100%;
+        background:rgba(0,0,0,0.9);
+        flex-direction:column;
+        width:200px;
+        padding:20px;
+        transition:0.4s;
+    }
+    nav.active{
+        right:0;
+    }
+    .menu-toggle{
+        display:flex;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Adesh Pandey </div>
+
+<nav id="nav">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="menu-toggle" id="menu-toggle">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</header>
+
+<section class="hero" id="home">
+<img src="boss.jpg" alt="Profile Photo">
+<h1>Hello, I'm Your adduu</h1>
+<div class="typing" id="typing"></div>
+<a href="#contact" class="btn">Your Feedback</a>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Me</h2>
+<p style="text-align:center;max-width:700px;margin:auto;">
+   Hi, I'm Adesh Pandey, a B.Sc student and passionate beginner Web Developer.
+I enjoy creating modern, responsive and user-friendly websites while continuously improving my technical skills.
+Along with web development, I also have skills in Video Editing and MS Office, which help me work creatively and efficiently on different types of projects.
+As a learner, I believe in consistent growth, practice and building real-world projects to become a skilled full-stack developer in the future.
+My goal is to create impactful digital experiences that provide real value to users and businesses..
+</p>
+</section>
+
+<section id="skills">
+<h2 class="section-title">My Skills</h2>
+<div class="grid">
+<div class="card">HTML5</div>
+<div class="card">CSS3</div>
+<div class="card">JavaScript</div>
+<div class="card">React</div>
+<div class="card">MS office</div>
+<div class="card">Video Editing</div>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="section-title">Projects</h2>
+<div class="grid">
+<div class="card">Portfolio Website</div>
+<div class="card">Pendding...</div>
+<div class="card">Coming soon</div>
+</div>
+</section>
+<section id="contact" style="padding:60px 20px; ">
+  <div style="max-width:600px;margin:auto;background:#fff;padding:40px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.2);">
+    
+    <h2 style="text-align:center;margin-bottom:10px;">Contact Me</h2>
+    <p style="text-align:center;color:gray;margin-bottom:30px;">Your Feedback.......</p>
+
+    <form action="https://formspree.io/f/xpqjqelr" method="POST" id="contactForm">
+      
+      <div style="margin-bottom:20px;">
+        <input type="text" name="name" placeholder="Your Name" required 
+        style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;">
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <input type="email" name="email" placeholder="Your Email" required 
+        style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;">
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <textarea name="message" rows="5" placeholder="Your Message" required 
+        style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;"></textarea>
+      </div>
+
+      <button type="submit" 
+      style="width:100%;padding:12px;border:none;border-radius:8px;background:#667eea;color:white;font-size:16px;cursor:pointer;">
+        Send Message
+      </button>
+
+      <p id="successMsg" style="color:green;text-align:center;margin-top:15px;display:none;">
+        Message Sent Successfully ✅
+      </p>
+
+    </form>
+  </div>
+</section>
+
+
+
+<footer>
+© 2026 Adesh Pandey| All Rights Reserved
+</footer>
+<!-- Floating Social Buttons -->
+<a href="https://wa.me/916392175064" class="whatsapp-float" target="_blank">
+    💬
+</a>
+
+<a href="https://instagram.com/your_adeshh" class="instagram-float" target="_blank">
+    📸
+</a>
+
+
+<script>
+// MOBILE MENU
+const toggle = document.getElementById('menu-toggle');
+const nav = document.getElementById('nav');
+
+toggle.onclick = () => {
+    nav.classList.toggle('active');
+};
+
+// TYPING EFFECT
+const text = ["Web Developer","Adesh Pandey","adduu"];
+let count = 0;
+let index = 0;
+let currentText = '';
+let letter = '';
+
+(function type(){
+    if(count === text.length){
+        count = 0;
+    }
+    currentText = text[count];
+    letter = currentText.slice(0, ++index);
+
+    document.getElementById('typing').textContent = letter;
+
+    if(letter.length === currentText.length){
+        setTimeout(()=>{
+            index = 0;
+            count++;
+        },1000);
+    }
+    setTimeout(type,100);
+})();
+
+// SCROLL REVEAL
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll',()=>{
+    cards.forEach(card=>{
+        const cardTop = card.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        if(cardTop < windowHeight - 50){
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+        }
+    });
+});
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const form = e.target;
+  const data = new FormData(form);
+  
+  fetch(form.action, {
+    method: "POST",
+    body: data,
+    headers: { 'Accept': 'application/json' }
+  }).then(response => {
+    if(response.ok){
+      document.getElementById("successMsg").style.display = "block";
+      form.reset();
+    } else {
+      alert("Oops! Something went wrong.");
+    }
+  });
+});
+</script>
+</body>
+</html>
